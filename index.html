@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vazifa AI Chatbot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="panel header">
+      <h1>📚 Vazifa AI</h1>
+      <p>Gemini API orqali savol bering va rasm yuborib tahlil oling.</p>
+    </section>
+
+    <section class="panel config">
+      <label for="apiKey">Gemini API Key</label>
+      <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off" />
+
+      <label for="model">Model</label>
+      <select id="model">
+        <option value="gemini-2.0-flash">gemini-2.0-flash (tez)</option>
+        <option value="gemini-1.5-pro">gemini-1.5-pro (murakkab)</option>
+      </select>
+    </section>
+
+    <section class="panel chat-area">
+      <div id="messages" class="messages"></div>
+
+      <form id="chatForm" class="composer">
+        <textarea id="prompt" rows="3" placeholder="Masalan: Bu matematik masalani yechib ber..." required></textarea>
+
+        <div class="composer-actions">
+          <label class="upload-btn" for="imageInput">🖼️ Rasm qo'shish</label>
+          <input id="imageInput" type="file" accept="image/*" />
+          <span id="fileName" class="file-name">Rasm tanlanmagan</span>
+          <button type="submit" id="sendBtn">Yuborish</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <template id="messageTemplate">
+    <article class="message">
+      <strong class="role"></strong>
+      <p class="content"></p>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
